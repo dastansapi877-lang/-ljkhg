@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SkyLine Air — авиалинии будущего</title>
+<meta name="description" content="SkyLine Air — комфортные перелёты. Флот, команда, бронирование и контакты."/>
+<style>
+  :root{
+    --bg:#f4f8ff; --card:#ffffff; --muted:#6b7280;
+    --accent:#0b64c7; --accent-2:#1fb6ff;
+    --radius:12px; --maxw:1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+  body{background:var(--bg);color:#0f172a;line-height:1.45;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none}
+
+  /* Page container */
+  .site {max-width:var(--maxw);margin:0 auto;padding:0 16px}
+
+  /* Header / nav */
+  header.top {
+    position:sticky;top:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#fff;padding:10px 0;z-index:40;border-bottom:1px solid rgba(255,255,255,0.06);
+    box-shadow:0 6px 20px rgba(11,100,199,0.07);
+  }
+  .top .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--maxw);margin:0 auto;padding:0 16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#fff4,#ffffff22);display:flex;align-items:center;justify-content:center;font-weight:700;color:#063;box-shadow:0 4px 10px rgba(0,0,0,0.08)}
+  .brand h1{font-size:18px;margin:0}
+  nav.main{display:flex;gap:12px;align-items:center}
+  nav.main a{color:#fff;padding:8px 10px;border-radius:8px;font-weight:600}
+  nav.main a:hover{background:rgba(255,255,255,0.08)}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:48px 0}
+  .hero-card{background:linear-gradient(180deg,#ffffffcc, #ffffffaa);border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(2,6,23,0.06);display:flex;gap:20px;flex-direction:column;align-items:flex-start}
+  .hero h2{font-size:28px;margin:0;color:var(--accent)}
+  .hero p{margin:0;color:var(--muted)}
+  .hero-cta{display:flex;gap:12px;margin-top:14px}
+  .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+  .btn.ghost{background:transparent;border:1px solid rgba(11,100,199,0.12);color:#063}
+
+  /* Sections */
+  section{padding:36px 0}
+  section .title{max-width:var(--maxw);margin:0 auto 18px auto;padding:0 16px}
+  section .title h3{margin:0;color:#073b8d}
+  section .title p{margin:8px 0 0 0;color:var(--muted)}
+
+  /* Accordion / destinations */
+  .accordion{display:flex;gap:12px;height:380px;border-radius:12px;overflow:hidden}
+  .acc-item{flex:1;position:relative;overflow:hidden;border-radius:12px;cursor:pointer;transition:flex 450ms cubic-bezier(.2,.8,.2,1),transform .25s}
+  .acc-item img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.65)}
+  .acc-item .meta{position:absolute;left:18px;bottom:18px;color:#fff;z-index:2}
+  .acc-item .meta h4{margin:0;font-size:18px}
+  .acc-item.active{flex:3;transform:scale(1.01)}
+  @media(max-width:800px){.accordion{flex-direction:column;height:auto}.acc-item{height:250px}.acc-item.active{flex:1}}
+
+  /* Team */
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 8px 20px rgba(2,6,23,0.06);text-align:center}
+  .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+  .card h4{margin:12px 0 6px 0;color:var(--accent)}
+
+  /* Video */
+  .video-wrap{display:flex;justify-content:center}
+  video{width:100%;max-width:900px;border-radius:12px;box-shadow:0 12px 40px rgba(2,6,23,0.08)}
+
+  /* Booking quick modal button */
+  .quick-book{position:fixed;right:20px;bottom:20px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff;padding:14px 16px;border-radius:999px;box-shadow:0 8px 30px rgba(11,100,199,0.18);cursor:pointer;z-index:60;font-weight:700}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+  .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb}
+  .contact-form button{width:100%;padding:12px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:700}
+
+  /* Map */
+  .map-wrap iframe{width:100%;height:420px;border:0;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+
+  /* Footer */
+  footer{padding:24px 0;text-align:center;color:var(--muted)}
+
+  /* Modal */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:none;align-items:center;justify-content:center;z-index:120}
+  .modal{width:100%;max-width:720px;background:var(--card);border-radius:12px;padding:20px;box-shadow:0 12px 40px rgba(2,6,23,0.12)}
+  .modal h4{margin:0 0 8px 0;color:var(--accent)}
+  .modal .row{display:flex;gap:12px;margin-top:12px}
+  .modal .row input{flex:1;padding:10px;border-radius:8px;border:1px solid #e6eefb}
+
+  /* Small screens */
+  @media(max-width:900px){
+    .site{padding:0 12px}
+    .contact-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- Top nav -->
+<header class="top" role="banner">
+  <div class="inner">
+    <div class="brand" aria-label="brand">
+      <div class="logo">SR</div>
+      <div>
+        <h1>SkyLine Air</h1>
+        <div style="font-size:12px;color:rgba(255,255,255,0.9)">Комфортные рейсы по всему миру</div>
+      </div>
+    </div>
+
+    <nav class="main" role="navigation" aria-label="Main">
+      <a href="#home">Главная</a>
+      <a href="#dest">Направления</a>
+      <a href="#team">Команда</a>
+      <a href="#video">Видео</a>
+      <a href="#booking">Бронирование</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site" id="main">
+
+  <!-- HERO -->
+  <section id="home" class="hero" aria-labelledby="hero-title" style="padding-top:28px;padding-bottom:28px;">
+    <div class="hero-card" style="width:100%">
+      <h2 id="hero-title">Летайте легко с SkyLine Air</h2>
+      <p>Надёжность, комфорт и поддержка на каждом этапе полёта. Современный флот, опытные пилоты и удобные маршруты.</p>
+      <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+        <a class="btn" href="#booking">Забронировать</a>
+        <button class="btn ghost" id="openFleet">Посмотреть флот</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS (accordion) -->
+  <section id="dest" aria-labelledby="dest-title">
+    <div class="title"><h3 id="dest-title">Популярные направления</h3><p>Выберите регион, чтобы увидеть больше.</p></div>
+    <div style="max-width:var(--maxw);margin:14px auto;padding:0 16px">
+      <div class="accordion" id="accordion">
+        <div class="acc-item active" data-name="Европа" tabindex="0" aria-pressed="true">
+          <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1200&q=80" alt="Европа">
+          <div class="meta"><h4>Европа</h4><div style="font-size:13px;color:#fff">Лондон, Париж, Берлин</div></div>
+        </div>
+        <div class="acc-item" data-name="Азия" tabindex="0" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Азия">
+          <div class="meta"><h4>Азия</h4><div style="font-size:13px;color:#fff">Токио, Сеул, Стамбул</div></div>
+        </div>
+        <div class="acc-item" data-name="Америка" tabindex="0" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Америка">
+          <div class="meta"><h4>Америка</h4><div style="font-size:13px;color:#fff">Нью-Йорк, Лос-Анджелес</div></div>
+        </div>
+        <div class="acc-item" data-name="Африка" tabindex="0" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Африка">
+          <div class="meta"><h4>Африка</h4><div style="font-size:13px;color:#fff">Каир, Кейптаун</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" aria-labelledby="team-title">
+    <div class="title"><h3 id="team-title">Наша команда</h3><p>Профессионалы с большим опытом</p></div>
+    <div style="max-width:var(--maxw);margin:12px auto;padding:0 16px">
+      <div class="team-grid">
+        <div class="card">
+          <img src="https://randomuser.me/api/portraits/men/31.jpg" alt="Андрей Иванов">
+          <h4>Андрей Иванов</h4>
+          <p style="color:var(--muted)">Главный пилот — 18 лет опыта</p>
+          <button class="btn" onclick="openPerson('Андрей Иванов','Главный пилот','Пилот с 18-летним стажем; обучал экипажи; летал на международных рейсах')">Подробнее</button>
+        </div>
+
+        <div class="card">
+          <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Мария Петрова">
+          <h4>Мария Петрова</h4>
+          <p style="color:var(--muted)">Старший стюард</p>
+          <button class="btn" onclick="openPerson('Мария Петрова','Старший стюард','Отвечает за комфорт пассажиров; сертифицированный инструктор по безопасности')">Подробнее</button>
+        </div>
+
+        <div class="card">
+          <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Денис Орлов">
+          <h4>Денис Орлов</h4>
+          <p style="color:var(--muted)">Инженер по безопасности</p>
+          <button class="btn" onclick="openPerson('Денис Орлов','Инженер','Контроль технической готовности флота; 10 лет в отрасли')">Подробнее</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section id="video" aria-labelledby="video-title">
+    <div class="title"><h3 id="video-title">Промо-видео</h3><p>Короткий ролик о SkyLine Air</p></div>
+    <div style="max-width:var(--maxw);margin:12px auto;padding:0 16px" class="video-wrap">
+      <video id="promo" controls playsinline poster="https://images.unsplash.com/photo-1473187983305-f615310e7daa?auto=format&fit=crop&w=1200&q=80">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+      </video>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking" aria-labelledby="booking-title">
+    <div class="title"><h3 id="booking-title">Быстрое бронирование</h3><p>Оставьте заявку — мы свяжемся для подтверждения</p></div>
+    <div style="max-width:var(--maxw);margin:12px auto;padding:0 16px">
+      <div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div style="flex:1;min-width:220px">
+          <h4 style="margin:0 0 8px 0">Онлайн-заявка</h4>
+          <p style="margin:0;color:var(--muted)">Выберите направление и оставьте контакты — менеджер перезвонит</p>
+        </div>
+        <div style="min-width:280px">
+          <form id="bookingForm" onsubmit="handleBooking(event)" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input name="name" type="text" placeholder="Имя" required style="padding:10px;border-radius:8px;border:1px solid #eef5ff">
+            <input name="phone" type="tel" placeholder="Телефон или email" required style="padding:10px;border-radius:8px;border:1px solid #eef5ff">
+            <select name="dest" required style="padding:10px;border-radius:8px;border:1px solid #eef5ff">
+              <option value="">Выберите направление</option>
+              <option>Астана → Дубай</option>
+              <option>Алматы → Лондон</option>
+              <option>Астана → Стамбул</option>
+            </select>
+            <button class="btn" type="submit">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Map -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="title"><h3 id="contact-title">Контакты и офисы</h3><p>Мы доступны 24/7</p></div>
+    <div style="max-width:var(--maxw);margin:12px auto;padding:0 16px" class="contact-grid">
+      <div>
+        <div class="card" style="text-align:left">
+          <h4>Головной офис</h4>
+          <p style="color:var(--muted)">Астана, пр. Абая 24</p>
+          <p style="color:var(--muted)">Тел: +7 700 000 0000</p>
+          <p style="color:var(--muted)">Email: info@skyline.example</p>
+          <hr style="margin:12px 0;border:none;border-top:1px solid #eef5ff">
+          <h4>Часы работы</h4>
+          <p style="color:var(--muted)">Круглосуточно. Поддержка 24/7.</p>
+        </div>
+      </div>
+
+      <div class="map-wrap card" style="padding:8px">
+        <!-- Google Maps embed (iframe) - измените местоположение при необходимости -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29247.93260426932!2d71.393!3d51.1694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x424580ce1f7d1e71%3A0xf2d98a6b1986c857!2z0J7RgdGC0YDQsNC80LDRgNC40Y8!5e0!3m2!1sru!2skz!4v1696412431203!5m2!1sru!2skz" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Floating quick booking -->
+<button class="quick-book" id="quickBookBtn" aria-label="Быстрое бронирование">Быстрое бронирование</button>
+
+<!-- Modal backdrop for person/details -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-hidden="true" aria-modal="true">
+  <div class="modal" role="document" id="modalContent">
+    <button style="float:right;background:transparent;border:0;font-weight:700;cursor:pointer" aria-label="Закрыть" id="closeModal">&times;</button>
+    <h4 id="modalTitle">Имя</h4>
+    <p id="modalRole" style="color:var(--muted);margin-top:6px">Роль</p>
+    <p id="modalBio" style="margin-top:12px;color:#333">Биография</p>
+  </div>
+</div>
+
+<footer>
+  <div class="site">© 2025 SkyLine Air — Все права защищены • <a href="#contact" style="color:inherit">Связаться</a></div>
+</footer>
+
+<script>
+/* ---------- Accessibility helpers ---------- */
+function trapFocus(modal) {
+  const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length-1];
+  modal.addEventListener('keydown', function(e){
+    if (e.key === 'Tab') {
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    if (e.key === 'Escape') closeModal();
+  });
+}
+
+/* ---------- Accordion behaviour ---------- */
+document.querySelectorAll('.acc-item').forEach(item=>{
+  item.addEventListener('click', ()=> {
+    document.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+  });
+  item.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+  });
+});
+
+/* ---------- Person modal ---------- */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalTitle = document.getElementById('modalTitle');
+const modalRole = document.getElementById('modalRole');
+const modalBio = document.getElementById('modalBio');
+const closeModalBtn = document.getElementById('closeModal');
+
+function openPerson(name, role, bio){
+  modalTitle.textContent = name;
+  modalRole.textContent = role;
+  modalBio.textContent = bio;
+  modalBackdrop.style.display = 'flex';
+  modalBackdrop.setAttribute('aria-hidden','false');
+  // focus trap
+  setTimeout(()=>{ closeModalBtn.focus(); trapFocus(modalBackdrop); }, 50);
+}
+function closeModal(){
+  modalBackdrop.style.display = 'none';
+  modalBackdrop.setAttribute('aria-hidden','true');
+}
+closeModalBtn.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e)=>{ if (e.target === modalBackdrop) closeModal(); });
+
+/* ---------- Quick booking ---------- */
+document.getElementById('quickBookBtn').addEventListener('click', ()=> {
+  // scroll to booking section and focus first input
+  document.getElementById('booking').scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=> { const f = document.querySelector('#bookingForm input'); if(f) f.focus(); }, 700);
+});
+
+/* ---------- Booking handler (fake submit) ---------- */
+function handleBooking(e){
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  const name = data.get('name') || '';
+  alert('Спасибо, ' + (name || 'пассажир') + '! Ваша заявка принята. Менеджер свяжется с вами в ближайшее время.');
+  form.reset();
+}
+
+/* ---------- Open fleet button scroll ---------- */
+document.getElementById('openFleet').addEventListener('click', ()=> {
+  document.getElementById('dest').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- Small UX: highlight nav link on scroll ---------- */
+const navLinks = document.querySelectorAll('nav.main a');
+const sections = document.querySelectorAll('main > section, main > header');
+function onScroll(){
+  const top = window.scrollY + 120;
+  sections.forEach((sec, i) => {
+    const id = sec.id;
+    if (!id) return;
+    const el = document.getElementById(id);
+    const rect = el.getBoundingClientRect();
+  });
+}
+window.addEventListener('scroll', onScroll);
+
+/* ---------- Ensure video playable on mobile ---------- */
+const promo = document.getElementById('promo');
+if (promo) {
+  promo.addEventListener('error', (e) => { console.warn('Video error', e); });
+}
+
+/* ---------- keyboard support: close modal with Esc ---------- */
+document.addEventListener('keydown', (e)=>{
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ---------- focus management for accessibility ---------- */
+document.querySelectorAll('button, [href], input, select, textarea, [tabindex]').forEach(el=>{
+  el.addEventListener('focus', ()=> el.style.outline = '2px solid rgba(11,100,199,0.25)');
+  el.addEventListener('blur', ()=> el.style.outline = 'none');
+});
+</script>
+</body>
+</html>
